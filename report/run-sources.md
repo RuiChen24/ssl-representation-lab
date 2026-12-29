@@ -7,7 +7,7 @@ ImageNet-mini 沿用已入库的独立实验。CIFAR-100 的 [01 接手记录](h
 | `cf_mae_raw` | 02 | 01 复核并执行包内提取 | 修订 `cf`，FP32 冻结推理 | [#23](https://github.com/Truman-min-show/ssl-representation-lab/pull/23)，可与同次 SimCLR raw 比较 |
 | `cf_mae_lp` | 02 | 01 | 修订 `cf`，`770b6f3`，FP32，仅分类头 | [末轮复核](../audit/cf-lp.json)，与本包 raw 对照 |
 | `cf_mae_r8` | 02 | 01 | 修订 `cf`，`770b6f3`，FP32，联合 QKV 秩 8 | 已启动，等待末轮核验 |
-| `cf_mae_r16` | 02 | 01 | 修订 `cf`，`770b6f3`，FP32，联合 QKV 秩 16 | 01 负责，待启动 |
+| `cf_mae_r16` | 02 | 01 | 修订 `cf`，`770b6f3`，FP32，联合 QKV 秩 16 | [01 已排入计划](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8184882619)，待末轮核验 |
 | `im_simclr_raw` | 04 | 04 独立实验，01 复核 | `im04`，FP32 冻结推理 | [#20](https://github.com/Truman-min-show/ssl-representation-lab/pull/20) 的包内参照。跨检查点比较采用 [#21](https://github.com/Truman-min-show/ssl-representation-lab/pull/21) 复核数值 |
 | `im_simclr_lp` | 04 | 04 | `im04`，FP32，仅分类头 | [#20](https://github.com/Truman-min-show/ssl-representation-lab/pull/20)，包内 H2 校验 |
 | `im_simclr_r8` | 04 | 04 | `im04`，Q、V 独立注入，FP16 混合精度 | [#20](https://github.com/Truman-min-show/ssl-representation-lab/pull/20)，与同包 raw、LP 和 R16 对照 |
@@ -19,7 +19,7 @@ ImageNet-mini 沿用已入库的独立实验。CIFAR-100 的 [01 接手记录](h
 | `cf_simclr_raw` | 07 | 01 复核并执行包内提取 | 修订 `cf`，FP32 冻结推理 | [#23](https://github.com/Truman-min-show/ssl-representation-lab/pull/23)，可与同次 MAE raw 比较 |
 | `cf_simclr_lp` | 07 | 01 | 修订 `cf`，`770b6f3`，FP32，仅分类头 | [末轮复核](../audit/cf-lp.json)，与本包 raw 对照 |
 | `cf_simclr_r8` | 07 | 01 | 修订 `cf`，`770b6f3`，FP32，联合 QKV 秩 8 | 已启动，等待末轮核验 |
-| `cf_simclr_r16` | 07 | 01 | 修订 `cf`，`770b6f3`，FP32，联合 QKV 秩 16 | 01 负责，待启动 |
+| `cf_simclr_r16` | 07 | 01 | 修订 `cf`，`770b6f3`，FP32，联合 QKV 秩 16 | [01 已启动，复用本包 raw](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8184882619)，待末轮核验 |
 | `im_random` | 10 | 10 | `im04`，`b561d96`，FP32，全参监督训练 | [#13 登记运行中](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8176113993)，待分类与几何证据 |
 | `cf_random` | 10 | 10 | 修订 `cf`，`b561d96`，FP32，全参监督训练 | [#13 登记在同一流程排队](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8176113993)，待分类与几何证据 |
 

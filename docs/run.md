@@ -2,7 +2,9 @@
 
 **按包推进。** 先看[协调表和最新回复](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735)。仅检查环境和输入用 `preflight`。单包独立实验用 `trial`，按[独立成果](submit.md#独立成果)提交。`run` 和 `export` 专供小组 main 发布[同一把锁](../lock.json)后的统一汇总包。[03 复核记录](../status/03.md)列出了适用范围和已有结果的用法。
 
-**已经开始的实验保留原版本。** 例如在 `b561d96` 开始的 `trial` 必须在原提交和原私有目录续跑。另开干净工作目录查看新版。不要给历史结果补锁、把 `trial` 改成 `run` 续跑，或为了对齐目录重复训练。
+**已经开始的实验保留原版本。** 例如在 `b561d96` 开始的 `trial` 保留原工作目录与私有目录，另开干净目录查看新版。不要给历史结果补锁、把 `trial` 改成 `run` 续跑，或为了对齐目录重复训练。下文命令中的编号是示例，各包主责和实际执行者可能不同，先查[运行来源表](../report/run-sources.md)与 [#13 的交接记录](https://github.com/Truman-min-show/ssl-representation-lab/issues/13)。
+
+**恢复前先确认原进程已停。** 同一目录一次只允许一个恢复进程。`--resume` 会检查运行记录，不提供进程互斥。`trial` 在 Git 仓库中记录当前提交，在无法取得提交的源码归档中记录 `archive-<release_sha256>`。即使源码内容一致，这两种标识也不同。恢复时保留原来的运行方式，不要改写绑定记录。只需核对指标时直接读取原始证据。
 
 ## 先跑小样例
 
@@ -79,7 +81,14 @@ python train.py trial --packet-id cf_mae --operator 02 --device cuda
 
 **仅在主分支有正式锁且获得运行授权后使用。** 从小组仓库克隆时先 `git fetch origin main`。从个人 fork 克隆时，首次用 `git remote add upstream https://github.com/Truman-min-show/ssl-representation-lab.git`，再 `git fetch upstream main`。从该小组 main 的最新提交新建个人任务分支。脚本离线核对本地的上游跟踪分支，不会代替你联网获取最新版本。
 
-| 负责人 | 一条命令跑完整包 | 运行顺序 |
+准备新工作目录时，先在仓库根目录执行以下两条只读命令。第一条检查当前工程和资源登记，第二条额外核对小组主分支的锁并打印 `release_commit`。两条命令均不加载私有图像或模型，也不会启动训练。`pr1-v1` 首次发布时该提交以 `3439a3a` 开头，区别于源码提交 `8c0a4f2` 与合并提交 `770b6f3`。[版本与实际用法](../status/03.md#版本与报告对应关系)
+
+```sh
+python train.py verify-lock
+python -c "from training.protocol import published_lock; print(published_lock()[1])"
+```
+
+| 主责 | 整包命令示例（执行前核对实际 `--operator`） | 运行顺序 |
 |---|---|---|
 | 02 | `python train.py run --packet-id cf_mae --operator 02 --device cuda` | raw、LP、r8、r16 |
 | 04 | `python train.py run --packet-id im_simclr --operator 04 --device cuda` | raw、LP、r8、r16 |

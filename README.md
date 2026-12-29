@@ -63,7 +63,7 @@ flowchart TD
 
 用 `python train.py list` 查包和运行 ID，`python train.py verify-lock` 离线核对源码与[版本锁](lock.json)。真实输入用 `preflight` 检查。运行前看 [#13 最新交接](https://github.com/Truman-min-show/ssl-representation-lab/issues/13)，确认整包均由自己执行。小组 main 已发布同一把锁时可用 `run` 生成统一汇总包。
 
-已有 `trial` 继续用原提交、原目录和原命令，按[独立成果](docs/submit.md#独立成果)交付。无需重跑或补套版本锁。两份数据、两套权重与 04 结果的复核见 [03 交接记录](status/03.md)。
+已有 `trial` 保留原版本和目录，按[独立成果](docs/submit.md#独立成果)交付，无需补锁或重跑。恢复前确认原进程已停，同一目录一次只启动一个恢复进程。03 的[版本与证据核对](status/03.md#版本与报告对应关系)列出各包的实际设置和缺口，最新交接见[运行来源表](report/run-sources.md)和 [#13](https://github.com/Truman-min-show/ssl-representation-lab/issues/13)。
 
 ## 本地命令
 
